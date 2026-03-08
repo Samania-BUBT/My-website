@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Building Showcase</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --text: #172033;
+      --muted: #5f6b7a;
+      --primary: #14325c;
+      --primary-2: #0f2747;
+      --border: rgba(20, 50, 92, 0.12);
+      --shadow: 0 16px 40px rgba(12, 24, 44, 0.10);
+      --radius: 22px;
+      --radius-sm: 16px;
+      --max-width: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #f9fbfd 0%, #eef3f8 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(20, 50, 92, 0.08);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.9rem;
+    }
+
+    h1, h2, h3, h4, p { margin: 0; }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+
+    p.lead {
+      font-size: 1.08rem;
+      color: #d9e5f3;
+      max-width: 640px;
+    }
+
+    .muted { color: var(--muted); }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(245, 247, 251, 0.78);
+      border-bottom: 1px solid rgba(20, 50, 92, 0.08);
+    }
+
+    .nav {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, var(--primary), #204d8f);
+      position: relative;
+      box-shadow: 0 10px 24px rgba(20, 50, 92, 0.24);
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      bottom: 8px;
+      background: rgba(255,255,255,0.92);
+      border-radius: 4px 4px 1px 1px;
+    }
+
+    .brand-mark::before {
+      left: 10px;
+      width: 7px;
+      height: 18px;
+      box-shadow: 10px -6px 0 0 rgba(255,255,255,0.88), 20px -12px 0 0 rgba(255,255,255,0.84);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      padding: 0.8rem 1rem;
+      border-radius: 999px;
+      color: var(--muted);
+      font-weight: 600;
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+      background: rgba(20, 50, 92, 0.08);
+    }
+
+    .hero {
+      padding: 2rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.6rem;
+      align-items: stretch;
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 72vh;
+      border-radius: 34px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: #0f1f36;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 16, 29, 0.15) 0%, rgba(9, 19, 34, 0.78) 72%, rgba(9, 19, 34, 0.92) 100%);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.02);
+    }
+
+    .hero-content {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 2rem;
+      z-index: 1;
+      color: white;
+    }
+
+    .hero-panel {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .panel-box {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(20, 50, 92, 0.08);
+      border-radius: 28px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .stat {
+      padding: 1rem;
+      border-radius: 20px;
+      background: var(--surface-2);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    .btn,
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.88rem 1.2rem;
+      border-radius: 999px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--primary), #24508b);
+      color: white;
+      box-shadow: 0 12px 24px rgba(20, 50, 92, 0.25);
+    }
+
+    .btn:hover,
+    .btn-outline:hover,
+    .submit-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid rgba(20, 50, 92, 0.16);
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-top: 1.2rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+
+    .building-card,
+    .gallery-item,
+    .info-card,
+    .contact-card,
+    .detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .building-card:hover,
+    .gallery-item:hover,
+    .info-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 44px rgba(12, 24, 44, 0.14);
+    }
+
+    .card-image {
+      position: relative;
+      height: 250px;
+      overflow: hidden;
+    }
+
+    .card-image img,
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .building-card:hover .card-image img,
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .tag {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.92);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      backdrop-filter: blur(8px);
+    }
+
+    .card-body {
+      padding: 1.25rem;
+      display: grid;
+      gap: 0.95rem;
+    }
+
+    .meta {
+      display: grid;
+      gap: 0.55rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .meta span {
+      display: block;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .buildings-grid,
+    .gallery-grid,
+    .info-grid,
+    .contact-grid {
+      display: grid;
+      gap: 1.4rem;
+    }
+
+    .buildings-grid { grid-template-columns: repeat(3, 1fr); }
+    .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+    .info-grid { grid-template-columns: repeat(3, 1fr); }
+    .contact-grid { grid-template-columns: 1fr 1.1fr; align-items: start; }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      cursor: pointer;
+    }
+
+    .gallery-item::after {
+      content: "View";
+      position: absolute;
+      inset: auto 1rem 1rem auto;
+      background: rgba(255,255,255,0.92);
+      color: var(--primary);
+      padding: 0.45rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .detail-image {
+      border-radius: 30px;
+      overflow: hidden;
+      min-height: 460px;
+      box-shadow: var(--shadow);
+      background: #dfe6f0;
+    }
+
+    .detail-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 460px;
+      object-fit: cover;
+    }
+
+    .detail-card {
+      padding: 1.5rem;
+    }
+
+    .spec-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1.4rem;
+    }
+
+    .spec {
+      padding: 1rem;
+      border-radius: 18px;
+      background: var(--surface-2);
+      border: 1px solid rgba(20, 50, 92, 0.08);
+    }
+
+    .spec small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .spec strong {
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .about-intro,
+    .contact-card {
+      padding: 1.5rem;
+    }
+
+    .about-intro p + p,
+    .detail-card p + p {
+      margin-top: 1rem;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .contact-item {
+      padding: 1rem;
+      border-radius: 18px;
+      background: var(--surface-2);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .field {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.95rem 1rem;
+      border-radius: 16px;
+      border: 1px solid rgba(20, 50, 92, 0.14);
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(20, 50, 92, 0.45);
+      box-shadow: 0 0 0 4px rgba(20, 50, 92, 0.08);
+    }
+
+    textarea {
+      min-height: 160px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      justify-self: start;
+      background: linear-gradient(135deg, var(--primary), #24508b);
+      color: white;
+      border: none;
+      border-radius: 999px;
+      padding: 0.95rem 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(20, 50, 92, 0.22);
+      transition: transform 0.2s ease;
+    }
+
+    .footer {
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .modal,
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 1rem;
+      background: rgba(8, 15, 28, 0.72);
+      z-index: 1000;
+    }
+
+    .modal.open,
+    .lightbox.open {
+      display: grid;
+    }
+
+    .modal-panel,
+    .lightbox-panel {
+      position: relative;
+      width: min(900px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 24px 70px rgba(6, 12, 23, 0.3);
+    }
+
+    .modal-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .modal-image {
+      min-height: 100%;
+      background: #dbe3ef;
+    }
+
+    .modal-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 500px;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+      display: grid;
+      align-content: start;
+      gap: 1rem;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(20, 50, 92, 0.08);
+      color: var(--primary);
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .lightbox-panel {
+      width: min(1100px, 100%);
+      background: transparent;
+      box-shadow: none;
+      overflow: visible;
+    }
+
+    .lightbox-panel img {
+      width: 100%;
+      max-height: 84vh;
+      object-fit: contain;
+      border-radius: 28px;
+      background: #0b1525;
+      box-shadow: 0 24px 70px rgba(6, 12, 23, 0.45);
+    }
+
+    .lightbox-caption {
+      margin-top: 0.9rem;
+      text-align: center;
+      color: white;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .detail-layout,
+      .contact-grid,
+      .modal-content {
+        grid-template-columns: 1fr;
+      }
+
+      .cards-grid,
+      .buildings-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+      .info-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .hero-card { min-height: 60vh; }
+      .modal-image img { min-height: 320px; }
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 0.2rem;
+        flex-wrap: nowrap;
+      }
+
+      .cards-grid,
+      .buildings-grid,
+      .gallery-grid,
+      .info-grid,
+      .spec-list,
+      .stat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content,
+      .panel-box,
+      .about-intro,
+      .contact-card,
+      .detail-card,
+      .card-body {
+        padding: 1.1rem;
+      }
+
+      .section {
+        padding: 4rem 0;
+      }
+
+      .hero-card {
+        min-height: 72vh;
+        border-radius: 24px;
+      }
+
+      .detail-image,
+      .detail-image img {
+        min-height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" data-page-link="home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Modern Building Showcase</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home" class="active" data-page-link="home">Home</a>
+        <a href="#buildings" data-page-link="buildings">Buildings</a>
+        <a href="#gallery" data-page-link="gallery">Gallery</a>
+        <a href="#about" data-page-link="about">About</a>
+        <a href="#contact" data-page-link="contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="container hero">
+        <div class="hero-grid">
+          <div class="hero-card">
+            <img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1400&q=80" alt="Modern skyscraper skyline at dusk" />
+            <div class="hero-content">
+              <span class="eyebrow">Contemporary Architecture</span>
+              <h1>Where steel, glass, and imagination meet the sky.</h1>
+              <p class="lead">Explore iconic towers, bold structures, and innovative spaces that shape the visual language of modern cities around the world.</p>
+              <div class="actions">
+                <a class="btn" href="#buildings" data-page-link="buildings">Explore Buildings</a>
+                <a class="btn-outline" href="#gallery" data-page-link="gallery">Open Gallery</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-panel">
+            <div class="panel-box">
+              <span class="eyebrow">Why it matters</span>
+              <h3>Modern architecture is not just about height. It is about identity, sustainability, engineering, and the story a city tells.</h3>
+              <p class="muted" style="margin-top: 0.8rem;">This showcase brings together landmark buildings that combine design ambition with structural innovation. Basically, concrete with main-character energy.</p>
+            </div>
+            <div class="panel-box">
+              <div class="stat-grid">
+                <div class="stat">
+                  <strong>10+</strong>
+                  <span class="muted">Featured landmarks</span>
+                </div>
+                <div class="stat">
+                  <strong>6</strong>
+                  <span class="muted">Global cities</span>
+                </div>
+                <div class="stat">
+                  <strong>1,000m+</strong>
+                  <span class="muted">Combined height</span>
+                </div>
+                <div class="stat">
+                  <strong>Responsive</strong>
+                  <span class="muted">Mobile to desktop</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Featured Buildings</span>
+              <h2>Landmarks that define the modern skyline</h2>
+            </div>
+            <p class="muted" style="max-width: 520px;">A curated collection of famous buildings known for height, elegance, engineering precision, and unforgettable visual presence.</p>
+          </div>
+          <div class="cards-grid" id="featured-grid"></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="buildings" class="page">
+      <div class="container section">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Buildings Directory</span>
+            <h2>Discover contemporary icons from around the world</h2>
+          </div>
+          <p class="muted" style="max-width: 520px;">Browse a responsive grid of modern buildings. Each card opens a richer view with architectural details, construction year, and design notes.</p>
+        </div>
+        <div class="buildings-grid" id="buildings-grid"></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="page">
+      <div class="container section">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Architecture Gallery</span>
+            <h2>Photographs of modern form, light, and structure</h2>
+          </div>
+          <p class="muted" style="max-width: 540px;">A clean image gallery with lightbox viewing so the buildings can do their dramatic skyline thing properly.</p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section id="about" class="page">
+      <div class="container section">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">About the Website</span>
+            <h2>Celebrating architecture that shapes modern life</h2>
+          </div>
+        </div>
+        <div class="detail-layout">
+          <div class="about-intro info-card">
+            <h3 style="margin-bottom: 1rem;">Purpose</h3>
+            <p class="muted">Modern Building Showcase was created to present famous buildings and contemporary architecture in a visually engaging, informative format. The site combines large imagery, clear building data, and a smooth browsing experience for students, designers, architecture lovers, and curious visitors.</p>
+            <p class="muted">Modern architecture matters because it reflects how people live, work, move, and imagine the future. It often emphasizes clean lines, efficient materials, open space, natural light, structural honesty, and increasingly, sustainable design strategies.</p>
+            <p class="muted">From ultra-tall towers to civic icons, these buildings reveal how architecture can become both infrastructure and cultural symbol. In plain words: buildings are not just buildings. Some of them are whole mood boards for entire cities.</p>
+          </div>
+          <div class="info-grid">
+            <article class="info-card about-intro">
+              <h3>Design Philosophy</h3>
+              <p class="muted">Minimal layouts, neutral tones, generous spacing, and elegant typography keep the focus on form and photography.</p>
+            </article>
+            <article class="info-card about-intro">
+              <h3>Responsive Experience</h3>
+              <p class="muted">The layout adapts smoothly across mobile, tablet, and desktop, ensuring usability on every screen size.</p>
+            </article>
+            <article class="info-card about-intro">
+              <h3>Interactive Browsing</h3>
+              <p class="muted">Cards, detail views, hover effects, and a lightbox gallery make the content engaging without feeling cluttered.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="page">
+      <div class="container section">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Contact</span>
+            <h2>Get in touch</h2>
+          </div>
+          <p class="muted" style="max-width: 480px;">Have feedback, suggestions, or a favorite building that deserves a spot here? Send a message below.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Contact Information</h3>
+            <p class="muted" style="margin-top: 0.8rem;">This demo contact section is designed for a clean, professional website layout. You can easily connect it to a real backend or form service later.</p>
+            <div class="contact-list">
+              <div class="contact-item">
+                <strong>Email</strong>
+                <p class="muted">hello@modernbuildingshowcase.com</p>
+              </div>
+              <div class="contact-item">
+                <strong>Focus</strong>
+                <p class="muted">Architecture, urban design, landmark buildings, and visual storytelling</p>
+              </div>
+              <div class="contact-item">
+                <strong>Availability</strong>
+                <p class="muted">Open for collaborations, curated additions, and educational showcase requests</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <form class="contact-form" id="contactForm">
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" type="text" placeholder="Enter your name" required />
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" placeholder="Enter your email" required />
+              </div>
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" placeholder="Write your message" required></textarea>
+              </div>
+              <button class="submit-btn" type="submit">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Modern Building Showcase. Designed for a clean and immersive architectural browsing experience.</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="detailModal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="close-btn" type="button" aria-label="Close details">×</button>
+      <div class="modal-content">
+        <div class="modal-image"><img id="modalImage" src="" alt="" /></div>
+        <div class="modal-body">
+          <span class="eyebrow" id="modalLocation"></span>
+          <h2 id="modalTitle" style="font-size: clamp(1.8rem, 4vw, 2.8rem);"></h2>
+          <p class="muted" id="modalDescription"></p>
+          <div class="spec-list" id="modalSpecs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-panel">
+      <button class="close-btn" type="button" aria-label="Close image">×</button>
+      <img id="lightboxImage" src="" alt="" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    const buildings = [
+      {
+        name: "Burj Khalifa",
+        location: "Dubai, United Arab Emirates",
+        height: "828 m",
+        architect: "Adrian Smith / Skidmore, Owings & Merrill",
+        year: "2010",
+        style: "Neo-futurism",
+        floors: "163",
+        material: "Reinforced concrete, steel, glass",
+        description: "Burj Khalifa is the tallest building in the world and a defining symbol of contemporary high-rise engineering. Its tapered form improves stability and reduces wind load while creating a sleek, sculptural silhouette.",
+        image: "https://images.unsplash.com/photo-1582672060674-bc2bd808a8b5?auto=format&fit=crop&w=1200&q=80",
+        gallery: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=80",
+        featured: true
+      },
+      {
+        name: "Shanghai Tower",
+        location: "Shanghai, China",
+        height: "632 m",
+        architect: "Gensler / Jun Xia",
+        year: "2015",
+        style: "Sustainable supertall",
+        floors: "128",
+        material: "Glass curtain wall, steel, concrete",
+        description: "Shanghai Tower is known for its twisting form, double-skin façade, and environmental design approach. It is one of the world's most recognizable supertall skyscrapers and a major landmark in Pudong.",
+        image: "https://images.unsplash.com/photo-1549692520-acc6669e2f0c?auto=format&fit=crop&w=1200&q=80",
+        gallery: "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1200&q=80",
+        featured: true
+      },
+      {
+        name: "One World Trade Center",
+        location: "New York City, United States",
+        height: "541 m",
+        architect: "David Childs / Skidmore, Owings & Merrill",
+        year: "2014",
+        style: "Contemporary civic landmark",
+        floors: "104",
+        material: "Glass, steel, reinforced concrete",
+        description: "One World Trade Center stands as a symbol of resilience and renewal in Lower Manhattan. Its crystalline form and tapered geometry create a striking profile within the New York skyline.",
+        image: "https://images.unsplash.com/photo-1499092346589-b9b6be3e94b2?auto=format&fit=crop&w=1200&q=80",
+        gallery: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1200&q=80",
+        featured: true
+      },
+      {
+        name: "The Shard",
+        location: "London, United Kingdom",
+        height: "310 m",
+        architect: "Renzo Piano",
+        year: "2012",
+        style: "Glass-clad vertical city",
+        floors: "95",
+        material: "Glass, steel, concrete",
+        description: "The Shard rises above London with a sharply faceted form inspired by shards of glass. It brings offices, residences, restaurants, and observation spaces into one elegant vertical composition.",
+        image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=80",
+        gallery: "https://images.unsplash.com/photo-1488747279002-c8523379faaa?auto=format&fit=crop&w=1200&q=80",
+        featured: false
+      },
+      {
+        name: "Marina Bay Sands",
+        location: "Singapore",
+        height: "207 m",
+        architect: "Moshe Safdie",
+        year: "2010",
+        style: "Integrated resort modernism",
+        floors: "57",
+        material: "Steel, concrete, glass",
+        description: "Marina Bay Sands is famous for its three towers linked by a dramatic sky park. Its silhouette has become one of the most recognizable urban images in contemporary architecture.",
+        image: "https://images.unsplash.com/photo-1508964942454-1a56651d54ac?auto=format&fit=crop&w=1200&q=80",
+        gallery: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1200&q=80",
+        featured: false
+      },
+      {
+        name: "Taipei 101",
+        location: "Taipei, Taiwan",
+        height: "508 m",
+        architect: "C.Y. Lee & Partners",
+        year: "2004",
+        style: "Postmodern high-rise",
+        floors: "101",
+        material: "Steel, concrete, glass",
+        description: "Taipei 101 combines advanced engineering with design elements inspired by traditional Asian forms. It was one of the first supertall towers to redefine skyline aesthetics in the 21st century.",
+        image: "https://images.unsplash.com/photo-1535916707207-35f97e715e1c?auto=format&fit=crop&w=1200&q=80",
+        gallery: "https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=1200&q=80",
+        featured: false
+      },
+      {
+        name: "Lotte World Tower",
+        location: "Seoul, South Korea",
+        height: "555 m",
+        architect: "Kohn Pedersen Fox",
+        year: "2016",
+        style: "Sleek vertical minimalism",
+        floors: "123",
+        material: "Glass, steel, concrete",
+        description: "Lotte World Tower is a refined and elegant supertall designed with softly tapered lines. It integrates mixed-use functions while contributing a clean, calm silhouette to Seoul's skyline.",
+        image: "https://images.unsplash.com/photo-1517154421773-0529f29ea451?auto=format&fit=crop&w=1200&q=80",
+        gallery: "https://images.unsplash.com/photo-1506818144585-74b29c980d4b?auto=format&fit=crop&w=1200&q=80",
+        featured: false
+      },
+      {
+        name: "CCTV Headquarters",
+        location: "Beijing, China",
+        height: "234 m",
+        architect: "OMA / Rem Koolhaas and Ole Scheeren",
+        year: "2012",
+        style: "Deconstructivist",
+        floors: "51",
+        material: "Steel, glass",
+        description: "CCTV Headquarters breaks away from the standard tower form with a continuous loop structure. It is a bold statement in structural experimentation and contemporary architectural identity.",
+        image: "https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=1200&q=80",
+        gallery: "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=80",
+        featured: false
+      },
+      {
+        name: "Petronas Towers",
+        location: "Kuala Lumpur, Malaysia",
+        height: "452 m",
+        architect: "César Pelli",
+        year: "1998",
+        style: "Postmodern Islamic geometry",
+        floors: "88",
+        material: "Steel, glass, reinforced concrete",
+        description: "The Petronas Towers combine modern engineering with geometric motifs inspired by Islamic art. Their twin-tower composition remains one of the most iconic urban forms in the world.",
+        image: "https://images.unsplash.com/photo-1526481280695-3c4691a33218?auto=format&fit=crop&w=1200&q=80",
+        gallery: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=80",
+        featured: false
+      }
+    ];
+
+    const featuredGrid = document.getElementById('featured-grid');
+    const buildingsGrid = document.getElementById('buildings-grid');
+    const galleryGrid = document.getElementById('gallery-grid');
+
+    function createBuildingCard(building, compact = false) {
+      const card = document.createElement('article');
+      card.className = 'building-card';
+      card.innerHTML = `
+        <div class="card-image">
+          <img src="${building.image}" alt="${building.name}" />
+          <span class="tag">${building.height}</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>${building.name}</h3>
+            <p class="muted">${building.location}</p>
+          </div>
+          <div class="meta">
+            <span><strong>Height:</strong> ${building.height}</span>
+            <span><strong>Architect:</strong> ${building.architect}</span>
+            ${compact ? '' : `<span><strong>Construction Year:</strong> ${building.year}</span>`}
+          </div>
+          <button class="btn" type="button">View More Details</button>
+        </div>
+      `;
+      card.querySelector('button').addEventListener('click', () => openDetail(building));
+      return card;
+    }
+
+    buildings.filter(b => b.featured).forEach(building => {
+      featuredGrid.appendChild(createBuildingCard(building, true));
+    });
+
+    buildings.forEach(building => {
+      buildingsGrid.appendChild(createBuildingCard(building));
+    });
+
+    buildings.forEach(building => {
+      const item = document.createElement('article');
+      item.className = 'gallery-item';
+      item.innerHTML = `<img src="${building.gallery}" alt="${building.name} architectural view" />`;
+      item.addEventListener('click', () => openLightbox(building.gallery, building.name + ' • ' + building.location));
+      galleryGrid.appendChild(item);
+    });
+
+    const pages = document.querySelectorAll('.page');
+    const navLinks = document.querySelectorAll('[data-page-link]');
+
+    function showPage(pageId) {
+      pages.forEach(page => page.classList.toggle('active', page.id === pageId));
+      navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('data-page-link') === pageId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', event => {
+        const pageId = link.getAttribute('data-page-link');
+        if (!pageId) return;
+        event.preventDefault();
+        history.replaceState(null, '', '#' + pageId);
+        showPage(pageId);
+      });
+    });
+
+    window.addEventListener('load', () => {
+      const target = location.hash.replace('#', '');
+      const valid = [...pages].some(page => page.id === target);
+      showPage(valid ? target : 'home');
+    });
+
+    const detailModal = document.getElementById('detailModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalLocation = document.getElementById('modalLocation');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalSpecs = document.getElementById('modalSpecs');
+
+    function openDetail(building) {
+      modalImage.src = building.image;
+      modalImage.alt = building.name;
+      modalLocation.textContent = building.location;
+      modalTitle.textContent = building.name;
+      modalDescription.textContent = building.description;
+      modalSpecs.innerHTML = `
+        <div class="spec"><small>Height</small><strong>${building.height}</strong></div>
+        <div class="spec"><small>Architect</small><strong>${building.architect}</strong></div>
+        <div class="spec"><small>Construction Year</small><strong>${building.year}</strong></div>
+        <div class="spec"><small>Architectural Style</small><strong>${building.style}</strong></div>
+        <div class="spec"><small>Floors</small><strong>${building.floors}</strong></div>
+        <div class="spec"><small>Materials</small><strong>${building.material}</strong></div>
+      `;
+      detailModal.classList.add('open');
+      detailModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+      detailModal.classList.remove('open');
+      detailModal.setAttribute('aria-hidden', 'true');
+    }
+
+    detailModal.querySelector('.close-btn').addEventListener('click', closeModal);
+    detailModal.addEventListener('click', event => {
+      if (event.target === detailModal) closeModal();
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    function openLightbox(src, caption) {
+      lightboxImage.src = src;
+      lightboxImage.alt = caption;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    lightbox.querySelector('.close-btn').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        closeModal();
+        closeLightbox();
+      }
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const btn = event.target.querySelector('button');
+      const original = btn.textContent;
+      btn.textContent = 'Message Sent';
+      btn.disabled = true;
+      setTimeout(() => {
+        event.target.reset();
+        btn.textContent = original;
+        btn.disabled = false;
+      }, 1800);
+    });
+  </script>
+</body>
+</html>
